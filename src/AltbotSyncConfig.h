@@ -29,6 +29,7 @@ public:
     std::unordered_set<uint32> classQuestIgnoreList;
     std::unordered_set<uint32> playerQuestIgnoreList;
     std::unordered_map<uint32, uint32> classQuestDelayList;
+    std::unordered_map<uint32, uint32> specifiedRewardList;
 
 private:
     AltbotSyncConfig() = default;

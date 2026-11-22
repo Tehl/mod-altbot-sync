@@ -55,4 +55,8 @@ void AltbotSyncConfig::Initialize()
 
     LoadMap(sConfigMgr->GetOption<std::string>("AltbotSync.CatchUp.Quests.DelayClassQuests", ""), classQuestDelayList);
     LOG_INFO("module", "[catchup] Loaded {} delayed class quests", classQuestDelayList.size());
+
+    LoadMap(sConfigMgr->GetOption<std::string>("AltbotSync.CatchUp.Rewards.SpecifiedRewardChoices", ""),
+            specifiedRewardList);
+    LOG_INFO("module", "[catchup] Loaded {} specified reward choices", specifiedRewardList.size());
 }

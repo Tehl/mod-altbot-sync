@@ -61,7 +61,7 @@ AltbotSync.CatchUp.Quests.IgnorePlayerQuests = 7498,7499,7500,7501,7502,7503,750
 #                     1792:38  Warrior quest "Whirlwind Weapon"
 #                     1952:38  Mage quest "Mage's Wand"
 #                     4964:38  Warlock quest "The Completed Orb of Dar'Orahil"
-#                     4975:38  Warlock quest "The Completed Orb of Dar'Orahil"
+#                     4975:38  Warlock quest "The Completed Orb of Noh'Orahil"
 #                     1958:40  Mage quest "Celestial Power"
 AltbotSync.CatchUp.Quests.DelayClassQuests = 1806:22,1848:28,4786:36,1792:38,1952:38,4964:38,4975:38,1958:40
 
@@ -76,3 +76,14 @@ AltbotSync.CatchUp.Quests.DelayClassQuests = 1806:22,1848:28,4786:36,1792:38,195
 #                        4: epic
 #                        5: legendary
 AltbotSync.CatchUp.Rewards.RetainItemQuality = 3
+
+#
+#    AltbotSync.CatchUp.Rewards.SpecifiedRewardChoices
+#        Description: List of items which will always be chosen as quest rewards, regardless of gear score
+#                     or vendor value.
+#        Format:      <questId>:<itemId>,<questId>:<itemId>,<questId>:<itemId>
+#        Default:     1792:6975  Warrior quest "Whirlwind Weapon" -> Whirlwind Axe
+#                     4964:15108  Warlock quest "The Completed Orb of Dar'Orahil" -> Orb of Dar'Orahil
+#                     4975:15107  Warlock quest "The Completed Orb of Noh'Orahil" -> Orb of Noh'Orahil
+#                     1958:7515  Mage quest "Celestial Power" -> Celestial Orb
+AltbotSync.CatchUp.Rewards.SpecifiedRewardChoices = 1792:6975,4964:15108,4975:15107,1958:7515

@@ -341,6 +341,23 @@ uint32 CatchUpQuestManager::ChooseRewardItem(Quest const* quest)
     if (quest->GetRewChoiceItemsCount() <= 1)
         return 0;
 
+    if (auto specifiedReward = sAltbotSyncConfig.specifiedRewardList.find(quest->GetQuestId());
+        specifiedReward != sAltbotSyncConfig.specifiedRewardList.end())
+    {
+        uint32 specifiedItemId = specifiedReward->second;
+        for (uint8 i = 0; i < quest->GetRewChoiceItemsCount(); ++i)
+            if (specifiedItemId == quest->RewardChoiceItemId[i])
+            {
+                LOG_INFO("module", "[catchup] Taking specified reward {} {} for quest {} {}", specifiedItemId,
+                         sObjectMgr->GetItemTemplate(specifiedItemId)->Name1, quest->GetQuestId(), quest->GetTitle());
+                return i;
+            }
+
+        LOG_ERROR("module", "[catchup] Specified reward {} {} is not an available option for quest {} {}",
+                  specifiedItemId, sObjectMgr->GetItemTemplate(specifiedItemId)->Name1, quest->GetQuestId(),
+                  quest->GetTitle());
+    }
+
     ItemUsage bestUsage = ITEM_USAGE_NONE;
     for (uint8 i = 0; i < quest->GetRewChoiceItemsCount(); ++i)
     {

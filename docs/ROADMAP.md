@@ -24,7 +24,7 @@
 - [ ] Configurable logging
 - [ ] Clean up bot quest log?
 - [x] Don't vendor high quality items
-- [ ] Specified reward choices for certain quests
+- [x] Specified reward choices for certain quests
 
 # Dungeon run ideas
 - Allocate altbots to fixed dungeon groups
