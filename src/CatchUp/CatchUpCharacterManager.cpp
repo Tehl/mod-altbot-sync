@@ -140,3 +140,18 @@ uint32 CatchUpCharacterManager::ChooseBagTypeBySize(uint32 size)
 
     return 0;
 }
+
+void CatchUpCharacterManager::GiveMounts(Player* player)
+{
+    // TODO: Give mount skills up to corresponding player progress
+}
+
+void CatchUpCharacterManager::GiveProfessions(Player* player)
+{
+    // TODO: Give primary and secondary professions up to corresponding player progress
+}
+
+void CatchUpCharacterManager::GiveReputations(Player* player)
+{
+    // TODO: Give reputation up to corresponding player progress
+}

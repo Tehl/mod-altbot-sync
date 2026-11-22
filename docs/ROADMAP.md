@@ -19,6 +19,7 @@
 - [ ] Grant mount skill to match player
 - [ ] Handle warlock/paladin class mounts
 - [ ] Grant profession levels during sync
+- [ ] Grant reputation levels during sync
 - [ ] Disenchant quest rewards if able
 - [ ] Feedback messages to player
 - [ ] Configurable logging

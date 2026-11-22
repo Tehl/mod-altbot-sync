@@ -143,6 +143,8 @@ void CatchUpCommand::GiveLevel()
 
     characterManager.GiveAbilities();
     characterManager.GiveBags(player);
+    characterManager.GiveMounts(player);
+    characterManager.GiveProfessions(player);
 }
 
 void CatchUpCommand::CompleteQuests()
@@ -157,6 +159,9 @@ void CatchUpCommand::CompleteQuests()
         LOG_INFO("module", "[catchup] Quests completed successfully");
     else
         LOG_INFO("module", "[catchup] Failed to complete quests");
+
+    CatchUpCharacterManager characterManager(bot);
+    characterManager.GiveReputations(player);
 }
 
 bool CatchUpCommand::ShouldCompleteQuests()

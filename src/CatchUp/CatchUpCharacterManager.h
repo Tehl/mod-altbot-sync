@@ -14,6 +14,9 @@ public:
     void GiveLevel(Player* player);
     void GiveAbilities();
     void GiveBags(Player* player);
+    void GiveMounts(Player* player);
+    void GiveProfessions(Player* player);
+    void GiveReputations(Player* player);
 
 private:
     static std::unordered_map<uint32, uint32> bags_vanilla;
