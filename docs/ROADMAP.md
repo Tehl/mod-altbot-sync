@@ -23,7 +23,7 @@
 - [ ] Feedback messages to player
 - [ ] Configurable logging
 - [ ] Clean up bot quest log?
-- [ ] Don't vendor high quality items
+- [x] Don't vendor high quality items
 - [ ] Specified reward choices for certain quests
 
 # Dungeon run ideas

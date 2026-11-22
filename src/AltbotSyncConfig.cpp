@@ -43,6 +43,7 @@ void AltbotSyncConfig::Initialize()
     triggerSyncOnGroupJoin = sConfigMgr->GetOption<bool>("AltbotSync.CatchUp.Triggers.OnGroupJoin", false);
     triggerSyncOnLevelUp = sConfigMgr->GetOption<bool>("AltbotSync.CatchUp.Triggers.OnLevelUp", false);
     triggerSyncOnQuestComplete = sConfigMgr->GetOption<bool>("AltbotSync.CatchUp.Triggers.OnQuestComplete", false);
+    retainItemQuality = sConfigMgr->GetOption<uint32>("AltbotSync.CatchUp.Rewards.RetainItemQuality", 3);
 
     LoadSet(sConfigMgr->GetOption<std::string>("AltbotSync.CatchUp.Quests.IgnoreClassQuests", ""),
             classQuestIgnoreList);

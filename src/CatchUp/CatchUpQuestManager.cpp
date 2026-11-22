@@ -531,6 +531,13 @@ void CatchUpQuestManager::HandleRewards(Quest const* quest, uint32 reward)
         uint32 itemCount = std::get<1>(discardItem);
         ItemTemplate const* item = sObjectMgr->GetItemTemplate(itemId);
 
+        if (item->Quality >= sAltbotSyncConfig.retainItemQuality)
+        {
+            LOG_INFO("module", "[catchup] Retaining {}x {} {} with item quality {}", itemCount, itemId, item->Name1,
+                     item->Quality);
+            continue;
+        }
+
         int32 vendorPrice = int64(uint64(item->SellPrice) * uint64(itemCount));
 
         LOG_INFO("module", "[catchup] Discarding {}x {} {} for {}c", itemCount, itemId, item->Name1, vendorPrice);

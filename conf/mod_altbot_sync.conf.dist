@@ -64,3 +64,15 @@ AltbotSync.CatchUp.Quests.IgnorePlayerQuests = 7498,7499,7500,7501,7502,7503,750
 #                     4975:38  Warlock quest "The Completed Orb of Dar'Orahil"
 #                     1958:40  Mage quest "Celestial Power"
 AltbotSync.CatchUp.Quests.DelayClassQuests = 1806:22,1848:28,4786:36,1792:38,1952:38,4964:38,4975:38,1958:40
+
+#
+#    AltbotSync.CatchUp.Rewards.RetainItemQuality
+#        Description: Items of this quality or higher will not be discarded when handling quest rewards
+#        Default:     3 (rare)
+#                     Valid values:
+#                        1: normal
+#                        2: uncommon
+#                        3: rare
+#                        4: epic
+#                        5: legendary
+AltbotSync.CatchUp.Rewards.RetainItemQuality = 3
