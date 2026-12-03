@@ -16,7 +16,7 @@
 - [ ] Option to automatically sync quest completion
 - [x] Ignore list for quest completion
 - [x] Delay list for quest completion
-- [ ] Grant mount skill to match player
+- [x] Grant mount skill to match player
 - [ ] Handle warlock/paladin class mounts
 - [ ] Grant profession levels during sync
 - [ ] Grant reputation levels during sync

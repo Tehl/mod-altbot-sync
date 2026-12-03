@@ -1,6 +1,38 @@
 #include "CatchUpCharacterManager.h"
 
 #include "PlayerbotFactory.h"
+#include "PlayerbotSpellRepository.h"
+#include "SharedDefines.h"
+#include "SpellMgr.h"
+
+namespace
+{
+static constexpr uint32 SPELL_APPRENTICE_RIDING = 33388;
+static constexpr uint32 SPELL_JOURNEYMAN_RIDING = 33391;
+static constexpr uint32 SPELL_EXPERT_RIDING = 34090;
+static constexpr uint32 SPELL_ARTISAN_RIDING = 34091;
+static constexpr uint32 RIDING_RANK_APPRENTICE = 75;
+static constexpr uint32 RIDING_RANK_JOURNEYMAN = 150;
+static constexpr uint32 RIDING_RANK_EXPERT = 225;
+static constexpr uint32 RIDING_RANK_ARTISAN = 300;
+
+std::string FormatMountType(uint32 type)
+{
+    switch (type)
+    {
+        case 0:
+            return "slow";
+        case 1:
+            return "fast";
+        case 2:
+            return "flying";
+        case 3:
+            return "fast flying";
+        default:
+            return "unknown";
+    }
+}
+}  // namespace
 
 std::unordered_map<uint32, uint32> CatchUpCharacterManager::bags_vanilla = {
     {6, 4238},    // Linen Bag
@@ -143,7 +175,139 @@ uint32 CatchUpCharacterManager::ChooseBagTypeBySize(uint32 size)
 
 void CatchUpCharacterManager::GiveMounts(Player* player)
 {
-    // TODO: Give mount skills up to corresponding player progress
+    // catch up bot to player skill level
+    uint32 const playerRidingSkill = player->GetPureSkillValue(SKILL_RIDING);
+
+    if (playerRidingSkill >= RIDING_RANK_APPRENTICE)
+        bot->learnSpell(SPELL_APPRENTICE_RIDING);
+    if (playerRidingSkill >= RIDING_RANK_JOURNEYMAN)
+        bot->learnSpell(SPELL_JOURNEYMAN_RIDING);
+    if (playerRidingSkill >= RIDING_RANK_EXPERT)
+        bot->learnSpell(SPELL_EXPERT_RIDING);
+    if (playerRidingSkill >= RIDING_RANK_ARTISAN)
+        bot->learnSpell(SPELL_ARTISAN_RIDING);
+
+    // give a mount from each tier if the bot doesn't own one yet
+    // ref: PlayerbotFactory.InitMounts
+    uint32 const botRidingSkill = bot->GetPureSkillValue(SKILL_RIDING);
+    if (botRidingSkill < RIDING_RANK_APPRENTICE)
+    {
+        LOG_INFO("module", "[catchup] Bot riding skill not high enough to need a mount");
+        return;
+    }
+
+    std::map<uint8, std::map<uint32, std::vector<uint32>>> mounts;
+    std::vector<uint32> slow, fast, fslow, ffast;
+
+    switch (bot->getRace())
+    {
+        case RACE_HUMAN:
+            slow = {470, 6648, 458, 472};
+            fast = {23228, 23227, 23229};
+            break;
+        case RACE_ORC:
+            slow = {6654, 6653, 580};
+            fast = {23250, 23252, 23251};
+            break;
+        case RACE_DWARF:
+            slow = {6899, 6777, 6898};
+            fast = {23238, 23239, 23240};
+            break;
+        case RACE_NIGHTELF:
+            slow = {10789, 8394, 10793};
+            fast = {23219, 23220, 63637};
+            break;
+        case RACE_UNDEAD_PLAYER:
+            slow = {17463, 17464, 17462};
+            fast = {17465, 23246, 66846};
+            break;
+        case RACE_TAUREN:
+            slow = {18990, 18989, 64657};
+            fast = {23249, 23248, 23247};
+            break;
+        case RACE_GNOME:
+            slow = {10969, 17453, 10873, 17454};
+            fast = {23225, 23223, 23222};
+            break;
+        case RACE_TROLL:
+            slow = {10796, 10799, 8395};
+            fast = {23241, 23242, 23243};
+            break;
+        case RACE_DRAENEI:
+            slow = {34406, 35711, 35710};
+            fast = {35713, 35712, 35714};
+            break;
+        case RACE_BLOODELF:
+            slow = {33660, 35020, 35022, 35018};
+            fast = {35025, 35025, 35027};
+            break;
+        default:
+            if (bot->GetTeamId() == TEAM_HORDE)
+            {  // Orc mounts
+                slow = {6654, 6653, 580};
+                fast = {23250, 23252, 23251};
+            }
+            else  // Human mounts
+            {
+                slow = {470, 6648, 458, 472};
+                fast = {23228, 23227, 23229};
+            }
+    }
+
+    switch (bot->GetTeamId())
+    {
+        case TEAM_ALLIANCE:
+            fslow = {32235, 32239, 32240};
+            ffast = {32242, 32289, 32290, 32292};
+            break;
+        case TEAM_HORDE:
+            fslow = {32244, 32245, 32243};
+            ffast = {32295, 32297, 32246, 32296};
+            break;
+        default:
+            break;
+    }
+
+    mounts[bot->getRace()][0] = slow;
+    mounts[bot->getRace()][1] = fast;
+    mounts[bot->getRace()][2] = fslow;
+    mounts[bot->getRace()][3] = ffast;
+
+    for (uint32 type = 0; type < 4; type++)
+    {
+        uint32 requiredSkill = (type + 1) * 75;
+        if (botRidingSkill < requiredSkill)
+        {
+            LOG_INFO("module", "[catchup] Bot riding skill not high enough for {} mount", FormatMountType(type));
+            continue;
+        }
+
+        bool hasMount = false;
+        for (uint32& spell : mounts[bot->getRace()][type])
+            if (bot->HasSpell(spell))
+            {
+                hasMount = true;
+                break;
+            }
+
+        if (hasMount)
+        {
+            LOG_INFO("module", "[catchup] Bot already has a {} mount", FormatMountType(type));
+            continue;
+        }
+
+        uint32 index = urand(0, mounts[bot->getRace()][type].size() - 1);
+        uint32 spell = mounts[bot->getRace()][type][index];
+        SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(spell);
+        if (spellInfo && PlayerbotSpellRepository::Instance().GetRequiredRidingSkill(spellInfo) > botRidingSkill)
+            continue;
+
+        if (spell)
+        {
+            bot->learnSpell(spell);
+            LOG_INFO("module", "[catchup] Bot learned {} mount {}", FormatMountType(type), spell);
+        }
+    }
 }
 
 void CatchUpCharacterManager::GiveProfessions(Player* player)
